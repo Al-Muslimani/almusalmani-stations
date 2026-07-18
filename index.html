@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محطات المسلماني للخدمات البترولية</title>
+    <!-- خط Cairo الفاخر -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات العالمية FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-glow: #ff0000;
+            --primary-dark: #cc0000;
+            --accent-red: #ff3333; 
+            --bg-light: #f8fafc;
+            --card-white: rgba(255, 255, 255, 0.85);
+            --text-dark: #0f172a;
+            --text-gray: #475569;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-premium: 0 20px 40px -15px rgba(255, 0, 0, 0.07), 0 15px 25px -10px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.97) 0%, rgba(241, 245, 249, 0.97) 100%), 
+                        url('logo.jpeg') no-repeat center center fixed;
+            background-size: 10%; 
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-bottom: 2px solid rgba(255, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 25px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            height: 65px;
+            width: 65px;
+            object-fit: cover;
+            border-radius: 50%;
+            background: #fff;
+            padding: 2px;
+            border: 2px solid var(--primary-glow);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.1);
+            transition: var(--transition-smooth);
+        }
+
+        .logo-area:hover .logo-img {
+            transform: scale(1.05) rotate(10deg);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.3);
+        }
+
+        .logo-text h1 {
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            font-weight: 900;
+        }
+
+        .logo-text span {
+            color: var(--text-gray);
+            font-size: 0.88rem;
+            display: block;
+            font-weight: 700;
+        }
+
+        .hero {
+            position: relative;
+            background: radial-gradient(circle at center, rgba(255, 0, 0, 0.05) 0%, rgba(248, 250, 252, 0.95) 70%),
+                        linear-gradient(rgba(248, 250, 252, 0.7), rgba(248, 250, 252, 0.95)),
+                        url('logo.jpeg') no-repeat center center/cover;
+            padding: 140px 25px 140px 25px;
+            text-align: center;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 120px;
+            background: linear-gradient(to top, #f1f5f9, transparent);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-logo-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+        
+        .hero-logo-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--primary-glow);
+            border-radius: 50%;
+            z-index: -1;
+            transform: scale(1);
+            animation: pulseGlow 3s infinite;
+            filter: blur(15px);
+            opacity: 0.4;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(0.95); opacity: 0.4; }
+            50% { transform: scale(1.15); opacity: 0.7; }
+            100% { transform: scale(0.95); opacity: 0.4; }
+        }
+
+        .hero-logo {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            background: #fff;
+            border-radius: 50%;
+            padding: 4px;
+            border: 4px solid var(--primary-glow);
+            box-shadow: var(--shadow-premium);
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--text-dark) 20%, var(--primary-dark) 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            font-weight: 700;
+            margin-bottom: 35px;
+        }
+
+        .btn-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-glow) 100%);
+            color: #ffffff;
+            padding: 16px 45px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.45);
+            color: #ffffff;
+        }
+
+        .btn-nav {
+            background: transparent;
+            border: 2px solid var(--primary-glow);
+            color: var(--primary-dark);
+            padding: 10px 28px;
+            font-size: 0.95rem;
+        }
+        .btn-nav:hover {
+            background: var(--primary-glow);
+            color: #ffffff;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 0 25px;
+        }
+
+        .section-header h2 {
+            font-size: 2.6rem;
+            color: var(--text-dark);
+            font-weight: 900;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 85px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-dark), var(--accent-red));
+            margin: 15px auto 0 auto;
+            border-radius: 10px;
+        }
+
+        .section-header .sub-text-box {
+            background: #ffffff;
+            border-right: 5px solid var(--primary-glow);
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 950px;
+            margin: 30px auto 0 auto;
+            text-align: right;
+            box-shadow: var(--shadow-premium);
+        }
+
+        .section-header .sub-text-box p {
+            color: var(--text-dark);
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+        .section-header .sub-text-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .philosophy-section {
+            max-width: 1300px;
+            margin: 60px auto 120px auto;
+            padding: 0 25px;
+        }
+
+        .locations-section {
+            background-color: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 100px 25px;
+            border-top: 1px solid rgba(255,0,0,0.05);
+        }
+
+        .maps-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+        }
+
+        .map-card {
+            background: #ffffff;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow-premium);
+            transition: var(--transition-smooth);
+        }
+
+        .map-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 50px rgba(255,0,0,0.1);
+        }
+
+        .map-iframe {
+            width: 100%;
+            height: 320px;
+            border: 0;
+            display: block;
+        }
+
+        .map-info {
+            padding: 35px;
+        }
+
+        .map-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            font-weight: 800;
+        }
+
+        .map-info p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            padding: 14px 20px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: var(--transition-smooth);
+            width: 100%;
+            justify-content: center;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .map-card:hover .map-btn {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-glow) 100%);
+            color: #ffffff;
+        }
+
+        .contact-section {
+            padding: 100px 25px;
+            text-align: center;
+        }
+
+        .contact-grid {
+            max-width: 1100px;
+            margin: 50px auto 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .contact-card {
+            background: #ffffff;
+            border: 1px solid rgba(255, 0, 0, 0.05);
+            padding: 45px 30px;
+            border-radius: 28px;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-premium);
+        }
+
+        .contact-card:hover {
+            border-color: var(--primary-glow);
+            transform: translateY(-8px);
+        }
+
+        .contact-card i {
+            font-size: 2.8rem;
+            color: var(--primary-glow);
+            margin-bottom: 22px;
+        }
+
+        .contact-card h3 {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .contact-card a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 1.45rem;
+            font-weight: 900;
+            display: block;
+            direction: ltr;
+            transition: var(--transition-smooth);
+        }
+
+        footer {
+            background-color: #ffffff;
+            color: var(--text-gray);
+            text-align: center;
+            padding: 35px 25px;
+            font-size: 1rem;
+            border-top: 3px solid var(--primary-glow);
+            font-weight: 700;
+        }
+
+        .developer-credits {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .developer-credits a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 800;
+            transition: var(--transition-smooth);
+        }
+
+        .developer-credits a:hover {
+            color: var(--primary-glow);
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2.3rem; }
+            .nav-container { flex-direction: column; gap: 20px; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. شريط التنقل العلوي (Header) -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-area" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+                <img src="logo.jpeg" alt="شعار محطات المسلماني" class="logo-img">
+                <div class="logo-text">
+                    <h1>محطات عمر علي شيخ المسلماني</h1>
+                    <span>للخدمات البترولية والمشتقات النفطية</span>
+                </div>
+            </div>
+            <a href="#contact" class="btn-main btn-nav">اتصل بنا</a>
+        </div>
+    </header>
+
+    <!-- 2. الواجهة الرئيسية للموقع (Hero Section) -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logo-wrapper">
+                <img src="logo.jpeg" alt="محطات المسلماني" class="hero-logo">
+            </div>
+            <h2>مرحباً بكم في محطات المسلماني</h2>
+            <p>المحطات الأفضل لتزويد سيارتك بالوقود.</p>
+            <a href="#locations" class="btn-main">
+                <i class="fa-solid fa-map-location-dot"></i> استكشف فروعنا الآن
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. الرؤية والاستراتيجية (Philosophy) -->
+    <section class="philosophy-section">
+        <div class="section-header">
+            <h2>رؤيتنا الاستراتيجية ودورنا المجتمعي</h2>
+            
+            <div class="sub-text-box">
+                <p>محطات البترول هي منشآت حيوية في البنية التحتية لأي اقتصاد، حيث تلعب دوراً حيوياً في تأمين احتياجات الوقود للمركبات والصناعات والمجتمعات بشكل عام.</p>
+                <p>تعد محطات البترول أيضاً نقطة اجتماع اجتماعية هامة، حيث يتم التقاء الأفراد وتبادل الأحاديث أثناء تعبئة الوقود أو استراحة قصيرة.</p>
+                <p>في النهاية، تُعد محطات البترول أكثر من مجرد منشأة للتزود بالوقود، حيث تلعب دورًا أساسيًا في دعم الاقتصاد وتعزيز الراحة والتواصل الاجتماعي، مما يجعلها جزءًا لا يتجزأ من حياة المجتمعات الحضرية والريفية على حد سواء.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قسم الفروع والخرائط (Locations) -->
+    <section class="locations-section" id="locations">
+        <div class="section-header">
+            <h2>موقعنا على الخريطة</h2>
+            <p>أنظمة ملاحة تفاعلية دقيقة ترشدك بضغطة زر واحدة مباشرة إلى أقرب فرع من فروعنا.</p>
+        </div>
+        <div class="maps-grid">
+            
+            <!-- الفرع الأول -->
+            <div class="map-card">
+                <iframe class="map-iframe" src="https://maps.google.com/maps?q=13.878105807751277,%2045.869770895090035&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                <div class="map-info">
+                    <h3>محطة لودر الحديثة</h3>
+                    <p><i class="fa-solid fa-map-pin" style="color: var(--primary-glow);"></i> لودر، أبين</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=13.878105807751277,45.869770895090035" target="_blank" class="map-btn">
+                        <i class="fa-solid fa-route"></i> تشغيل نظام الملاحة الفوري
+                    </a>
+                </div>
+            </div>
+
+            <!-- الفرع الثاني -->
+            <div class="map-card">
+                <iframe class="map-iframe" src="https://maps.google.com/maps?q=13.736481623594223,%2045.848381799952264&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                <div class="map-info">
+                    <h3>محطة أم القرى</h3>
+                    <p><i class="fa-solid fa-map-pin" style="color: var(--primary-glow);"></i> مفرق الغوز، لودر، أبين</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=13.736481623594223,45.848381799952264" target="_blank" class="map-btn">
+                        <i class="fa-solid fa-route"></i> تشغيل نظام الملاحة الفوري
+                    </a>
+                </div>
+            </div>
+
+            <!-- الفرع الثالث -->
+            <div class="map-card">
+                <iframe class="map-iframe" src="https://maps.google.com/maps?q=13.736481623594223,%2045.848381799952264&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                <div class="map-info">
+                    <h3>محطة أم القرى (غاز)</h3>
+                    <p><i class="fa-solid fa-map-pin" style="color: var(--primary-glow);"></i> مفرق الغوز، لودر، أبين</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=13.736481623594223,45.848381799952264" target="_blank" class="map-btn">
+                        <i class="fa-solid fa-route"></i> تشغيل نظام الملاحة الفوري
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. مركز الاتصال والدعم (Contact) -->
+    <section class="contact-section" id="contact">
+        <div class="section-header">
+            <h2>للتواصل والاستفسار</h2>
+            <p></p>
+        </div>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fa-solid fa-phone-volume"></i>
+                <h3>خط الاتصال الرئيسي </h3>
+                <a href="tel:780019715">780019715</a>
+            </div>
+            
+            <div class="contact-card">
+                <i class="fa-solid fa-mobile-button"></i>
+                <h3>خط الاتصال البديل </h3>
+                <a href="tel:735844529">735844529</a>
+            </div>
+
+            <div class="contact-card">
+                <i class="fa-solid fa-envelope-open-text"></i>
+                <h3>المراسلات والملفات الإلكترونية</h3>
+                <a href="mailto:stations2oasm@gmail.com" style="font-size: 1.2rem;">stations2oasm@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. تذييل الموقع (Footer) -->
+    <footer>
+        <p>جميع الحقوق الرقمية محفوظة © محطات عمر علي شيخ المسلماني - 2026</p>
+        <div class="developer-credits">
+            تم تصميم وتطوير هذا الموقع بواسطة المهندس <a href="tel:+967776381795">علي شيخ</a> – مهندس أمن سيبراني. للتواصل: <a href="tel:+967776381795">776381795</a>
+        </div>
+    </footer>
+
+</body>
+</html>
